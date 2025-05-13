@@ -1,0 +1,10 @@
+class CreateDocumentCategories < ActiveRecord::Migration[8.0]
+  def change
+    create_table :document_categories do |t|
+      t.references :document, null: false, foreign_key: true
+      t.references :category, null: false, foreign_key: true
+
+      t.timestamps
+    end
+  end
+end
